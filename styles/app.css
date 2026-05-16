@@ -1,0 +1,381 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --blue:      #3d5a96;
+    --blue-dk:   #2e4575;
+    --coral:     #e8755c;
+    --pink:      #d05a7e;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+    font-family: 'Nunito', 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #3d5a96 0%, #e8755c 50%, #d05a7e 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    color: #2d3a50;
+}
+
+.app-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.header {
+    height: 64px; min-height: 64px; flex-shrink: 0;
+    background-color: #3d5a96;
+    background-image:
+        linear-gradient(90deg, #e8755c  0px,    #e8755c  90px,   transparent  90px),
+        linear-gradient(90deg, #d05a7e  130px,  #d05a7e  220px,  transparent  220px),
+        linear-gradient(90deg, #3d5a96  240px,  #3d5a96  380px,  transparent  380px),
+        linear-gradient(90deg, #e8755c  430px,  #e8755c  480px,  transparent  480px),
+        linear-gradient(90deg, #ffffff  510px,  #ffffff  540px,  transparent  540px),
+        linear-gradient(90deg, #d05a7e  580px,  #d05a7e  700px,  transparent  700px),
+        linear-gradient(90deg, #3d5a96  730px,  #3d5a96  840px,  transparent  840px),
+        linear-gradient(90deg, #e8755c  890px,  #e8755c  970px,  transparent  970px),
+        linear-gradient(90deg, #d05a7e  1020px, #d05a7e  1080px, transparent  1080px),
+        linear-gradient(90deg, #3d5a96  1110px, #3d5a96  1230px, transparent  1230px),
+        linear-gradient(90deg, #e8755c  1270px, #e8755c  1330px, transparent  1330px),
+        linear-gradient(90deg, #ffffff  1370px, #ffffff  1400px, transparent  1400px),
+        linear-gradient(90deg, #d05a7e  1440px, #d05a7e  1560px, transparent  1560px),
+        linear-gradient(90deg, #3d5a96  1590px, #3d5a96  1700px, transparent  1700px),
+        linear-gradient(90deg, #e8755c  1740px, #e8755c  1820px, transparent  1820px),
+        linear-gradient(90deg, #d05a7e  1860px, #d05a7e  1960px, transparent  1960px);
+    background-size: 100% 100%;
+    display: flex; align-items: center;
+    box-shadow: 0 3px 18px rgba(0,0,0,0.32);
+    position: relative; overflow: hidden; z-index: 100;
+}
+
+.header::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+        linear-gradient(#d05a7e, #d05a7e)  100px  0   / 24px 64px no-repeat,
+        linear-gradient(#e8755c, #e8755c)  225px  10px / 40px 54px no-repeat,
+        linear-gradient(#3d5a96, #3d5a96)  390px  0   / 32px 64px no-repeat,
+        linear-gradient(#ffffff, #ffffff)  490px  16px / 16px 48px no-repeat,
+        linear-gradient(#d05a7e, #d05a7e)  555px  0   / 20px 64px no-repeat,
+        linear-gradient(#e8755c, #e8755c)  710px  8px  / 36px 42px no-repeat,
+        linear-gradient(#3d5a96, #3d5a96)  850px  0   / 28px 64px no-repeat,
+        linear-gradient(#d05a7e, #d05a7e)  985px  12px / 44px 36px no-repeat,
+        linear-gradient(#e8755c, #e8755c)  1090px 0   / 18px 64px no-repeat,
+        linear-gradient(#ffffff, #ffffff)  1240px 8px  / 24px 56px no-repeat,
+        linear-gradient(#3d5a96, #3d5a96)  1345px 0   / 42px 30px no-repeat,
+        linear-gradient(#d05a7e, #d05a7e)  1410px 16px / 22px 48px no-repeat,
+        linear-gradient(#e8755c, #e8755c)  1570px 0   / 38px 64px no-repeat,
+        linear-gradient(#3d5a96, #3d5a96)  1710px 6px  / 26px 58px no-repeat,
+        linear-gradient(#ffffff, #ffffff)  1830px 0   / 20px 64px no-repeat;
+    opacity: 0.65;
+}
+
+.header::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background:
+        linear-gradient(135deg, #e8755c 50%, transparent 50%)  300px  0 / 52px 64px no-repeat,
+        linear-gradient(225deg, #d05a7e 50%, transparent 50%)  630px  0 / 38px 64px no-repeat,
+        linear-gradient(135deg, #3d5a96 50%, transparent 50%)  940px  0 / 46px 64px no-repeat,
+        linear-gradient(225deg, #ffffff 50%, transparent 50%)  1150px 0 / 28px 64px no-repeat,
+        linear-gradient(135deg, #d05a7e 50%, transparent 50%)  1470px 0 / 54px 64px no-repeat,
+        linear-gradient(225deg, #e8755c 50%, transparent 50%)  1760px 0 / 40px 64px no-repeat;
+    opacity: 0.75;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+}
+
+.header-left {
+    flex: 1;
+    text-align: left;
+    padding-left: 12px;
+}
+
+.header-left span {
+    font-size: 16px; color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.20);
+}
+
+.header-center {
+    flex: 0 1 auto;
+    text-align: center;
+}
+
+.header-center h1 {
+    font-size: 20px; font-weight: 800; color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.header-right {
+    flex: 1;
+}
+
+.content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 32px 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+    padding: 32px;
+    width: 100%;
+    max-width: 900px;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.55);
+}
+
+.card-title {
+    color: var(--blue);
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.card-subtitle {
+    color: #666;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+/* ── Upload Area ──────────────────────────── */
+.upload-area {
+    border: 2.5px dashed var(--blue);
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: rgba(61,90,150,0.04);
+    margin-bottom: 20px;
+}
+
+.upload-area:hover {
+    border-color: var(--coral);
+    background: rgba(232,117,92,0.06);
+}
+
+.upload-area svg {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.upload-icon {
+    font-size: 48px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.upload-area h3 {
+    color: var(--blue);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.upload-area p {
+    color: #888;
+    font-size: 13px;
+}
+
+.info-box {
+    background: rgba(61,90,150,0.08);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+    border-left: 3px solid var(--blue);
+}
+
+.info-box strong {
+    color: var(--blue);
+}
+
+/* ── Table ──────────────────────────────────── */
+.table-container {
+    margin: 20px 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e8ecf2;
+}
+
+.table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.table-container thead tr {
+    background: linear-gradient(135deg, var(--blue), var(--blue-dk));
+    color: white;
+}
+
+.table-container th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+}
+
+.table-container td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #e8ecf2;
+    color: #2d3a50;
+}
+
+.table-container tbody tr:hover {
+    background: rgba(61,90,150,0.04);
+}
+
+/* ── Buttons ────────────────────────────────── */
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(135deg, var(--pink), var(--coral));
+    color: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(208,90,126,0.40);
+    letter-spacing: 0.3px;
+    margin-top: 12px;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 22px rgba(208,90,126,0.55);
+}
+
+.btn-primary:active {
+    transform: scale(0.97);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ── Download link ──────────────────────────── */
+.download-section {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.download-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 32px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dk));
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    font-family: 'Nunito', sans-serif;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(61,90,150,0.40);
+}
+
+.download-link:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 22px rgba(61,90,150,0.55);
+    color: white;
+    text-decoration: none;
+}
+
+.download-link.hidden {
+    display: none;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 0.6s linear infinite;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.status-msg {
+    text-align: center;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-msg.success {
+    background: rgba(46, 160, 67, 0.10);
+    color: #1a7f37;
+    border: 1px solid rgba(46, 160, 67, 0.20);
+}
+
+.status-msg.error {
+    background: rgba(208, 90, 126, 0.10);
+    color: var(--pink);
+    border: 1px solid rgba(208, 90, 126, 0.20);
+}
+
+.status-msg.info {
+    background: rgba(61, 90, 150, 0.08);
+    color: var(--blue);
+    border: 1px solid rgba(61, 90, 150, 0.15);
+}
+
+.count-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dk));
+    color: white;
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-left: 6px;
+}
+
+@media (max-width: 600px) {
+    .header { height: auto; min-height: 52px; padding: 8px 0; }
+    .header-left span { font-size: 11px; }
+    .header-center h1 { font-size: 13px; }
+    .content { padding: 20px 12px; }
+    .card { padding: 20px; }
+    .card-title { font-size: 18px; }
+    .upload-area { padding: 24px 16px; }
+    .table-container { font-size: 12px; overflow-x: auto; }
+    .table-container th, .table-container td { padding: 8px 10px; font-size: 12px; }
+    .btn-primary { font-size: 14px; padding: 12px 20px; }
+}

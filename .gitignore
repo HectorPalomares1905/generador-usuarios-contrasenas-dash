@@ -1,0 +1,35 @@
+# Generador de Usuarios y Contraseñas
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+.env
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Dash / Temp
+*.log
+
+# Generated outputs (keep example data but not generated files)
+Usuarios_y_Contrasenas*.xlsx
+
+# Playwright test artifacts
+.playwright-mcp/
+
+# Notebook original (reference only)
+Usuario-Contraseña.ipynb
