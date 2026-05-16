@@ -103,3 +103,23 @@ Contraseña:  Begm-0140
 - Normalización de caracteres: **unidecode** (elimina acentos para usuarios/contraseñas)
 - La subida de archivos usa un manejador de clics en JavaScript para garantizar compatibilidad entre navegadores
 - El archivo generado tiene 3 columnas: `Nombre completo`, `Usuario`, `Contraseña`
+
+## Despliegue en Render.com
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy)
+
+### Manual
+
+1. Ir a [Render.com](https://render.com) e iniciar sesión con GitHub
+2. Crear un **Web Service** y conectar el repositorio `generador-usuarios-contrasenas-dash`
+3. Configurar:
+   - **Runtime**: Python 3
+   - **Build Command**: `pip install -r requirements.txt`
+   - **Start Command**: `gunicorn app:app.server`
+4. Crear el servicio
+
+O desplegar automáticamente usando el archivo `render.yaml` incluido en el repositorio.
+
+## Repositorio
+
+[https://github.com/HectorPalomares1905/generador-usuarios-contrasenas-dash](https://github.com/HectorPalomares1905/generador-usuarios-contrasenas-dash)
